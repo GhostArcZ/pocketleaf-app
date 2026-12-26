@@ -1,4 +1,4 @@
-/* Pocketleaf website. Colors, fabric and art are the app's own (design/v2/theme.py and art.py). */
+/* Pocketleaf website. Colors, fabric and art are the app's own (design/v2 and design/pip; Pip.kt, TodayPocket.kt). */
 
 @font-face {
   font-family: "Google Sans Flex";
@@ -18,9 +18,11 @@
   --lime: #c8f169;
   --sky: light-dark(#cdebf0, #0c2b2e);
   --sun: light-dark(#ffe59a, #f5e9b8);
+  --day: linear-gradient(light-dark(#cdebf0, #0c2b2e), light-dark(#eaf7ec, #15403c));
+  --hill: light-dark(#a9dc8b, #1f5a44);
+  --hill-foot: light-dark(#7cc36a, #17463a);
   --thread: light-dark(#f4b942, #e3a83a);
   --denim: light-dark(#3f63ae, #1f3363);
-  --hem: light-dark(#34549a, #1a2b55);
   --twill: repeating-linear-gradient(45deg, rgb(255 255 255 / .09) 0 2px, transparent 2px 8px);
 }
 
@@ -37,6 +39,7 @@ body {
 }
 
 h1, h2, h3, p, ul, dl, dd { margin: 0; }
+p { text-wrap: pretty; }
 ul { padding: 0; list-style: none; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-underline-offset: 3px; }
@@ -52,7 +55,6 @@ h2 + p { margin-top: 18px; font-size: clamp(18px, 1.5vw, 20px); max-width: 35em;
 .quiet, .points p { color: var(--q, var(--soft)); }
 
 /* The grounds: one color for each place in the app */
-.denim  { --g: var(--denim); --t: #ffffff; --q: light-dark(#e6edff, #c9d6f7); background: var(--twill), var(--g); }
 .peach  { --g: light-dark(#ffddb5, #2c1d10); --t: light-dark(#2a1a08, #fbebd7); --q: light-dark(#5a3b19, #dcc2a4); }
 .lime   { --g: light-dark(#c8f169, #1c3212); --t: light-dark(#12291b, #e9f8cc); --q: light-dark(#2f4b1f, #bbd39c); }
 .indigo { --g: light-dark(#2f3787, #1c2157); --t: light-dark(#ffffff, #eef0ff); --q: light-dark(#d5d9ff, #c0c6f5); }
@@ -75,10 +77,11 @@ h2 + p { margin-top: 18px; font-size: clamp(18px, 1.5vw, 20px); max-width: 35em;
 .phone .screen::before { content: ""; position: absolute; top: 12px; left: 50%; width: 13px; height: 13px; margin-left: -6px; border-radius: 50%; background: #0a0d0a; z-index: 1; }
 .phone img { width: 100%; }
 
-/* First screen: Pip and the phone look out of a pocket as wide as the page */
-.hero { background: var(--sky); color: var(--ink); overflow: clip; }
+/* First screen: as the top of Today, with Pip standing on the week */
+.symbols { position: absolute; }
+.hero { position: relative; background: var(--day); color: var(--ink); overflow: clip; }
 .hero > .in { padding-inline: max(5vw, 18px); max-width: none; }
-.hero .top, .hero .first, .brim svg { max-width: 1200px; margin-inline: auto; }
+.hero .top, .hero .first { max-width: 1200px; margin-inline: auto; }
 .top { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 28px; padding-block: 18px; position: relative; z-index: 3; }
 .brand { display: flex; align-items: center; gap: 11px; margin-right: auto; font-size: 22px; font-weight: 780; text-decoration: none; min-height: 48px; }
 .brand img { width: 40px; height: 40px; }
@@ -89,19 +92,31 @@ h2 + p { margin-top: 18px; font-size: clamp(18px, 1.5vw, 20px); max-width: 35em;
 .first { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 0 clamp(24px, 4vw, 64px); align-items: center; }
 .words { padding-block: clamp(24px, 4vw, 56px) clamp(48px, 6vw, 88px); }
 .words > p { margin-top: 24px; font-size: clamp(18px, 1.6vw, 21px); max-width: 29em; color: light-dark(#28493c, #bfd9d2); }
-.scene { position: relative; align-self: stretch; min-height: clamp(470px, 45vw, 600px); }
-.scene .sun { position: absolute; left: -6%; bottom: 40px; width: 68%; aspect-ratio: 1; border-radius: 50%; background: var(--sun); }
+.words { position: relative; z-index: 2; }
+.scene { position: relative; align-self: stretch; min-height: clamp(480px, 45vw, 600px); }
+.scene .sun { position: absolute; left: -4%; bottom: 40px; width: 62%; aspect-ratio: 1; border-radius: 50%; background: var(--sun); box-shadow: 0 0 90px 50px light-dark(rgb(255 226 138 / .4), rgb(255 243 196 / .12)); }
 .scene .phone { position: absolute; right: 0; top: 14px; width: 58%; max-width: 340px; rotate: 3deg; }
-.scene .pip { position: absolute; left: 3%; bottom: 0; translate: 0 19%; width: 45%; max-width: 250px; transform-origin: 50% 100%; animation: sway 6s ease-in-out infinite; }
-.scene .pip img { width: 100%; }
-@keyframes sway { 0%, 100% { rotate: -2.5deg; } 50% { rotate: 2.5deg; } }
+.scene .pip { position: absolute; z-index: 2; left: 0; bottom: -4px; width: 50%; max-width: 290px; }
+.pip svg, .pip img { display: block; width: 100%; height: auto; }
+.pip .sprout { animation: sway 5s ease-in-out infinite; }
+.pip .eyes { animation: blink 5.5s infinite; }
+@keyframes sway { 0%, 100% { rotate: -5deg; } 50% { rotate: 6deg; } }
+@keyframes blink { 0%, 95%, 100% { scale: 1; } 97.5% { scale: 1 .1; } }
 
-.brim { position: relative; z-index: 2; padding: 62px max(5vw, 18px) 0; background: var(--twill), var(--denim); }
-.brim::before, .rim { content: ""; position: absolute; inset: 0 0 auto; height: 46px; background:
-  url("img/thread.svg") 0 9px / 24px 3px repeat-x, url("img/thread.svg") 0 34px / 24px 3px repeat-x, var(--twill), var(--hem); box-shadow: 0 3px 0 rgb(0 0 0 / .13); }
-.week { display: block; width: min(100%, 560px); overflow: visible; }
-.brim .week { margin-inline: max(0px, calc((100% - 1200px) / 2)) 0; }
-.week text { font: 700 19px "Google Sans Flex", sans-serif; fill: #fff; }
+/* The hill, in front of the phone and behind Pip */
+.hill { position: absolute; inset: auto 0 0; width: 100%; height: 340px; fill: var(--hill); }
+.hero .hill { z-index: 1; }
+
+.stand { position: relative; z-index: 3; padding: 0 max(5vw, 18px) 96px; background: linear-gradient(var(--hill), var(--hill-foot)) 0 100% / 100% 120px no-repeat; }
+.week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); max-width: 1200px; margin-inline: auto; padding: 7px; border-radius: 38px; background: light-dark(#fff, #1d4a46); font-size: 16px; line-height: 1; font-weight: 640; color: light-dark(#28493c, #bfd9d2); }
+.week li { display: grid; justify-items: center; align-content: end; gap: 8px; height: 82px; padding-bottom: 11px; }
+.week svg { width: 32px; height: 45px; }
+.week i { width: 8px; height: 8px; margin-bottom: 18px; border-radius: 50%; background: currentColor; opacity: .45; }
+.week .now { width: 72px; max-width: 100%; justify-self: center; border-radius: 28px; background: light-dark(#ddf5a8, #35601f); color: var(--ink); font-weight: 820; }
+.week .now svg { color: light-dark(#3e7a2e, #c8f169); }
+
+/* The page comes up over the hill, as the list on Today does */
+.sheet { z-index: 3; margin-top: -56px; border-radius: 56px 56px 0 0; overflow: clip; }
 
 .get { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 32px; }
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 60px; padding: 14px 30px; border: 0; border-radius: 30px; background: var(--ink); color: var(--paper); font: inherit; font-size: 18px; font-weight: 720; text-decoration: none; }
@@ -115,23 +130,24 @@ a.button:hover, a.button:active { border-radius: 16px; }
 .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px clamp(40px, 8vw, 120px); align-items: center; }
 .two > .phone { justify-self: center; }
 .two .points { margin-top: 40px; }
-#features { padding-top: 44px; }
 
 /* Closing the day: hold the button and the leaf is sewn on */
 .close { display: grid; justify-items: center; }
-.patchwork { position: relative; width: min(100%, 380px); padding-top: 196px; }
-.patchwork picture { position: absolute; left: 50%; top: 0; width: 190px; margin-left: -95px; }
+.patchwork { position: relative; width: min(100%, 350px); padding-top: 156px; }
+.rays { position: absolute; left: 50%; top: 50%; width: 152%; translate: -50% -46%; overflow: visible; fill: light-dark(#c8f169, #1f3d19); stroke: light-dark(#b9e35b, #2f5527); stroke-width: 8; stroke-linecap: round; }
+.rays circle { stroke: none; }
+.patchwork picture { position: absolute; left: 50%; top: 0; width: 212px; margin-left: -106px; }
 .patchwork .happy { opacity: 0; }
 .patchwork .swatch { position: relative; display: block; width: 100%; rotate: -4deg; }
-.swatch .sewn { opacity: 0; transform-box: fill-box; transform-origin: 50% 60%; scale: .5; transition: scale .5s cubic-bezier(.34, 1.7, .64, 1), opacity .15s; }
+.swatch .sewn { opacity: 0; transform-box: fill-box; transform-origin: 40% 60%; scale: .5; transition: scale .5s cubic-bezier(.34, 1.7, .64, 1), opacity .15s; }
 .done .sewn { opacity: 1; scale: 1; }
 .done .place, .done .awake { opacity: 0; }
 .done .happy { opacity: 1; }
 .done picture { animation: hop .5s cubic-bezier(.34, 1.5, .64, 1); }
 @keyframes hop { 40% { translate: 0 -26px; } }
-.hold { position: relative; overflow: hidden; width: min(100%, 380px); margin-top: 26px; background: var(--lime); color: #12291b; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.hold { position: relative; overflow: hidden; width: min(100%, 380px); margin-top: 44px; background: light-dark(#0e3b27, #c8f169); color: light-dark(#fff, #12291b); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .hold:focus-visible { border-radius: 30px; }
-.hold::before { content: ""; position: absolute; inset: 0; background: #ffc233; transform: scaleX(0); transform-origin: 0 50%; transition: transform .2s; }
+.hold::before { content: ""; position: absolute; inset: 0; background: light-dark(#2f8145, #ffc233); transform: scaleX(0); transform-origin: 0 50%; transition: transform .2s; }
 .holding .hold::before { transform: none; transition: transform .9s linear; }
 .hold span { position: relative; }
 .say { min-height: 3.2em; margin-top: 14px; text-align: center; }
@@ -225,16 +241,17 @@ summary::after { content: ""; flex: none; width: 9px; height: 9px; margin: 6px 4
 details[open] summary::after { transform: translateY(5px) rotate(225deg); }
 details p { padding: 0 24px 22px; color: var(--soft); max-width: 42em; }
 
-/* End: back in the pocket */
-.last { background: light-dark(#c8f169, #1c3212); color: light-dark(#12291b, #e9f8cc); overflow: clip; padding-bottom: 0; }
-.last .in { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: end; }
-.last .words { padding-block: 0 clamp(48px, 6vw, 80px); }
-.last .pip { width: clamp(170px, 22vw, 270px); margin: 0 4vw -46px 0; }
-.last .pip img { width: 100%; }
-.pocket-end { position: relative; padding: 74px max(5vw, 18px) 40px; background: var(--twill), var(--denim); color: #fff; }
-.pocket-end .in { display: flex; flex-wrap: wrap; gap: 10px 36px; align-items: center; font-weight: 600; }
-.pocket-end a { padding: 11px 0; }
-.pocket-end p { flex-basis: 100%; font-size: 15px; font-weight: 450; }
+/* End: the same hill in the evening */
+.last { --g: linear-gradient(light-dark(#ffe0b9, #0c2b2e), light-dark(#fff0da, #15403c)); --hill: light-dark(#e9c98a, #1f5a44); --t: light-dark(#2a1a08, #f0fbe0); overflow: clip; padding-bottom: 0; }
+.last .hill { height: 190px; }
+.last .in { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: end; }
+.last .words { padding-block: 0 clamp(110px, 13vw, 176px); }
+.last .pip { width: clamp(190px, 24vw, 290px); margin: 0 4vw 26px 0; }
+.moon { position: absolute; right: max(calc(4vw - 10px), calc((100% - 1200px) / 2 - 10px)); bottom: 90px; width: clamp(230px, 27vw, 330px); aspect-ratio: 1; border-radius: 50%; background: light-dark(#ffc78a, #f5e9b8); box-shadow: 0 0 90px 40px light-dark(rgb(255 183 101 / .3), rgb(255 243 196 / .12)); }
+.ground { padding: 20px max(5vw, 18px) 40px; background: linear-gradient(light-dark(#e9c98a, #1f5a44), light-dark(#cfb06c, #17463a)); color: light-dark(#2a1a08, #f0fbe0); }
+.ground .in { display: flex; flex-wrap: wrap; gap: 10px 36px; align-items: center; font-weight: 600; }
+.ground a { padding: 11px 0; }
+.ground p { flex-basis: 100%; font-size: 15px; font-weight: 450; }
 
 @media (max-width: 960px) {
   .around { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -254,6 +271,14 @@ details p { padding: 0 24px 22px; color: var(--soft); max-width: 42em; }
   .first, .two, .panels, .ask, .after, .kinds { grid-template-columns: minmax(0, 1fr); }
   .words { padding-block: 24px 20px; }
   .scene { min-height: 400px; max-width: 460px; width: 100%; justify-self: center; }
+  .hill { height: 265px; }
+  .stand { padding-bottom: 72px; }
+  .week { border-radius: 30px; padding: 5px; font-size: 14px; }
+  .week li { height: 68px; gap: 6px; padding-bottom: 8px; }
+  .week svg { width: 27px; height: 38px; }
+  .week .now { border-radius: 24px; }
+  .sheet { margin-top: -40px; border-radius: 40px 40px 0 0; }
+  .rays { width: 128%; }
   .scene .phone { border-radius: 38px; padding: 8px; }
   .scene .screen { border-radius: 31px; }
   .panel .crop { height: 440px; }
@@ -268,8 +293,9 @@ details p { padding: 0 24px 22px; color: var(--soft); max-width: 42em; }
   .kind ul { grid-template-columns: repeat(2, minmax(0, 1fr)); font-size: 16px; }
   .both { gap: 10px; margin-inline: -6px; }
   .last .in { grid-template-columns: minmax(0, 1fr); }
-  .last .words { padding-bottom: 20px; }
   .last .pip { justify-self: center; margin-right: 0; }
+  .last .words { padding-bottom: 60px; }
+  .moon { right: 50%; translate: 50%; bottom: 60px; width: 220px; }
   th, td { padding: 13px 11px; font-size: 15px; line-height: 1.4; }
   thead th { font-size: 19px; }
   summary { padding: 18px; }
