@@ -5,11 +5,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pocketleaf: budget tracker for Android</title>
-<meta name="description" content="See what’s left to spend today. Budgets, cards, loans and goals for Android, with no sign-up, no ads and no tracking: everything you enter stays on your phone.">
+<meta name="description" content="See what’s left to spend today, where your money goes in charts, and the bills coming up. Budgets, cards, loans and goals for Android, with no sign-up and no ads: everything stays on your phone.">
 <link rel="canonical" href="https://ghostarcz.github.io/pocketleaf-app/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Pocketleaf: budget tracker for Android">
-<meta property="og:description" content="See what’s left to spend today. Budgets, cards, loans and goals, kept on your phone.">
+<meta property="og:description" content="See what’s left to spend today, where your money goes in charts, and the bills coming up.">
 <meta property="og:url" content="https://ghostarcz.github.io/pocketleaf-app/">
 <meta property="og:image" content="https://ghostarcz.github.io/pocketleaf-app/img/share.png">
 <meta property="og:image:width" content="1200">
@@ -33,20 +33,21 @@
     <div class="top">
       <a class="brand" href="./"><img src="img/icon.svg" width="40" height="40" alt="">Pocketleaf</a>
       <nav aria-label="On this page">
-        <a href="#features">Features</a>
+        <a href="#charts">Charts</a>
+        <a href="#pockets">Budgets</a>
+        <a href="#bills">Bills</a>
         <a href="#privacy">Privacy</a>
         <a href="#pro">Pro</a>
-        <a href="#questions">Questions</a>
       </nav>
     </div>
     <div class="first">
       <div class="words">
         <h1>Know what’s left for today</h1>
-        <p>Pocketleaf is a budget tracker for Android. Open it and see what you can still spend today, worked out from your budget and the bills still to come.</p>
+        <p>Pocketleaf is a budget tracker for Android. Open it and see what you can still spend today, where your money has gone, and which bills are on their way.</p>
         <div class="get">
           <span class="button when-soon">Coming soon to Google Play</span>
           <a class="button when-live" href="https://play.google.com/store/apps/details?id=com.pocketleaf">Get it on Google Play</a>
-          <a class="more" href="#features">See what it does</a>
+          <a class="more" href="#charts">See what it does</a>
         </div>
       </div>
       <div class="scene">
@@ -61,27 +62,118 @@
 </header>
 
 <main id="main">
-  <section class="band sheet" id="features">
-    <div class="in two">
-      <div>
-        <h2>Close the day, sew on a leaf</h2>
-        <p class="quiet">In the evening, check that everything is in and hold the button. It takes about ten seconds, and the day gets its leaf, sewn on beside the rest of your week.</p>
-        <div class="points pair">
-          <div><h3>Green or gold</h3><p>Every day you close gets a leaf. Stay within the day’s share and it’s gold.</p></div>
-          <div><h3>Bad days count too</h3><p>Your run is about closing days, so an expensive one still gets its leaf.</p></div>
-          <div><h3>Room for a missed night</h3><p>You have a week to fill in a day, and you earn rest days as you go.</p></div>
-          <div><h3>Rather keep it plain?</h3><p>Turn Pip and the streaks off. The budget tracker works the same.</p></div>
+  <section class="band sheet" id="charts">
+    <div class="in">
+      <h2>See where your money goes</h2>
+      <p class="quiet">Every entry you add goes into charts you can read at a glance. Try these: tap a category, a day or a month, as you would in the app.</p>
+      <div class="wall">
+        <figure class="chart donut">
+          <figcaption><h3>Where it went</h3><p>Tap a category</p></figcaption>
+          <div class="ring"><svg viewBox="-80 -80 160 160" aria-hidden="true"><g transform="rotate(-90)"><circle class="g" r="61" pathLength="100" stroke-dasharray="21.99 100" stroke-dashoffset="-0.40"/><circle class="b" r="61" pathLength="100" stroke-dasharray="21.10 100" stroke-dashoffset="-23.19"/><circle class="o" r="61" pathLength="100" stroke-dasharray="20.69 100" stroke-dashoffset="-45.09"/><circle class="p" r="61" pathLength="100" stroke-dasharray="13.34 100" stroke-dashoffset="-66.58"/><circle class="l" r="61" pathLength="100" stroke-dasharray="8.65 100" stroke-dashoffset="-80.72"/><circle class="e" r="61" pathLength="100" stroke-dasharray="9.43 100" stroke-dashoffset="-90.17"/></g></svg><p aria-live="polite"><span>Spent</span><b>Rs 98,640</b></p></div>
+          <div class="rows">
+            <button type="button" aria-pressed="false" data-n="Groceries" data-v="Rs 22,480"><i class="g"></i><span>Groceries</span><b>Rs 22,480</b></button>
+            <button type="button" aria-pressed="false" data-n="Bills &amp; utilities" data-v="Rs 21,600"><i class="b"></i><span>Bills &amp; utilities</span><b>Rs 21,600</b></button>
+            <button type="button" aria-pressed="false" data-n="Shopping" data-v="Rs 21,200" aria-label="Shopping: Rs 21,200, 54% more than usual"><i class="o"></i><span>Shopping</span><small aria-hidden="true">▲54%</small><b>Rs 21,200</b></button>
+            <button type="button" aria-pressed="false" data-n="Dining out" data-v="Rs 13,950" aria-label="Dining out: Rs 13,950, 14% less than usual"><i class="p"></i><span>Dining out</span><small aria-hidden="true">▼14%</small><b>Rs 13,950</b></button>
+            <button type="button" aria-pressed="false" data-n="Transport" data-v="Rs 9,320"><i class="l"></i><span>Transport</span><b>Rs 9,320</b></button>
+            <button type="button" aria-pressed="false" data-n="Everything else" data-v="Rs 10,090"><i class="e"></i><span>Everything else</span><b>Rs 10,090</b></button>
+          </div>
+        </figure>
+        <div>
+        <figure class="chart line" data-x="5 11.379" data-values="0 650 650 1850 1850 1850 3350 3350 3350 3350 4550 4550 4550 7400 7000 8200 12250 12900">
+          <figcaption><h3>How it’s going</h3><p aria-live="polite">Dining out: at this rate, about <b>Rs 21,500</b> by 30&nbsp;Nov, Rs&nbsp;6,500 over</p></figcaption>
+          <div class="plot"><svg viewBox="0 0 340 178" aria-hidden="true">
+            <path class="base" d="M5 156H335"/><path class="limit" d="M5 62.7H335"/><text x="5" y="55.7">Rs 15,000</text>
+            <path class="even" d="M5 156L335 62.7"/><polygon class="fill" points="5,156 5.0,156.0 16.4,152.0 27.8,152.0 39.1,144.5 50.5,144.5 61.9,144.5 73.3,135.2 84.7,135.2 96.0,135.2 107.4,135.2 118.8,127.7 130.2,127.7 141.6,127.7 152.9,110.0 164.3,112.4 175.7,105.0 187.1,79.8 198.4,75.7 198.4,156"/><polyline class="so" points="5.0,156.0 16.4,152.0 27.8,152.0 39.1,144.5 50.5,144.5 61.9,144.5 73.3,135.2 84.7,135.2 96.0,135.2 107.4,135.2 118.8,127.7 130.2,127.7 141.6,127.7 152.9,110.0 164.3,112.4 175.7,105.0 187.1,79.8 198.4,75.7"/>
+            <path class="rate" d="M198.4 75.7L335 22.2"/><circle class="end" cx="335" cy="22.2" r="4"/>
+            <path class="cross" d="M198.4 12V156"/><circle class="dot" cx="198.4" cy="75.7" r="5.5"/>
+            <text x="5" y="174">1 Nov</text><text x="198.4" y="174" text-anchor="middle">Today</text><text x="335" y="174" text-anchor="end">30 Nov</text>
+          </svg><input type="range" min="1" max="18" value="18" aria-label="Day in November" aria-valuetext="18 Nov: Rs 12,900 spent"></div>
+          <ul class="key"><li><i class="so"></i>So far</li><li><i class="even"></i>Even pace</li><li><i class="rate"></i>At this rate</li></ul>
+        </figure>
+        <figure class="chart bars">
+          <figcaption><h3>In and out <span class="pro">Pro</span></h3><p aria-live="polite">November: Rs 285k in, Rs 98.6k out, kept 65%</p></figcaption>
+          <div class="months">
+            <button type="button" aria-pressed="false" tabindex="-1" aria-label="June: Rs 270k in, Rs 112k out, kept 58%"><span><i style="height:95%"></i><i style="height:39%"></i></span>Jun<small>58%</small></button>
+            <button type="button" aria-pressed="false" tabindex="-1" aria-label="July: Rs 270k in, Rs 131k out, kept 51%"><span><i style="height:95%"></i><i style="height:46%"></i></span>Jul<small>51%</small></button>
+            <button type="button" aria-pressed="false" tabindex="-1" aria-label="August: Rs 270k in, Rs 104k out, kept 61%"><span><i style="height:95%"></i><i style="height:36%"></i></span>Aug<small>61%</small></button>
+            <button type="button" aria-pressed="false" tabindex="-1" aria-label="September: Rs 285k in, Rs 126k out, kept 55%"><span><i style="height:100%"></i><i style="height:44%"></i></span>Sep<small>55%</small></button>
+            <button type="button" aria-pressed="false" tabindex="-1" aria-label="October: Rs 285k in, Rs 118k out, kept 58%"><span><i style="height:100%"></i><i style="height:41%"></i></span>Oct<small>58%</small></button>
+            <button type="button" aria-pressed="true" tabindex="0" aria-label="November: Rs 285k in, Rs 98.6k out, kept 65%"><span><i style="height:100%"></i><i style="height:35%"></i></span>Nov<small>65%</small></button>
+          </div>
+          <ul class="key"><li><i class="in"></i>In</li><li><i class="out"></i>Out</li></ul>
+        </figure>
+        </div>
+        <div>
+        <figure class="chart days">
+          <figcaption><h3>Day by day <span class="pro">Pro</span></h3><p aria-live="polite">5 days cost you nothing. Tap a day to see what it cost.</p></figcaption>
+          <div class="grid" aria-hidden="true"><b>M</b><b>T</b><b>W</b><b>T</b><b>F</b><b>S</b><b>S</b></div>
+          <div class="grid"><button type="button" class="l0" aria-pressed="false" tabindex="-1" style="grid-column:7" aria-label="Sun 1 Nov: nothing spent">1</button><button type="button" class="l1" aria-pressed="false" tabindex="-1" aria-label="Mon 2 Nov: Rs 650 spent">2</button><button type="button" class="l1" aria-pressed="false" tabindex="-1" aria-label="Tue 3 Nov: Rs 4,200 spent">3</button><button type="button" class="l0" aria-pressed="false" tabindex="-1" aria-label="Wed 4 Nov: nothing spent">4</button><button type="button" class="l3" aria-pressed="false" tabindex="-1" aria-label="Thu 5 Nov: Rs 12,500 spent">5</button><button type="button" class="l1" aria-pressed="false" tabindex="-1" aria-label="Fri 6 Nov: Rs 1,800 spent">6</button><button type="button" class="l2" aria-pressed="false" tabindex="-1" aria-label="Sat 7 Nov: Rs 7,920 spent">7</button><button type="button" class="l0" aria-pressed="false" tabindex="-1" aria-label="Sun 8 Nov: nothing spent">8</button><button type="button" class="l1" aria-pressed="false" tabindex="-1" aria-label="Mon 9 Nov: Rs 2,300 spent">9</button><button type="button" class="l1" aria-pressed="false" tabindex="-1" aria-label="Tue 10 Nov: Rs 640 spent">10</button><button type="button" class="l4" aria-pressed="false" tabindex="-1" aria-label="Wed 11 Nov: Rs 24,000 spent">11</button><button type="button" class="l1" aria-pressed="false" tabindex="-1" aria-label="Thu 12 Nov: Rs 1,200 spent">12</button><button type="button" class="l0" aria-pressed="false" tabindex="-1" aria-label="Fri 13 Nov: nothing spent">13</button><button type="button" class="l1" aria-pressed="false" tabindex="-1" aria-label="Sat 14 Nov: Rs 5,400 spent">14</button><button type="button" class="l1" aria-pressed="false" tabindex="-1" aria-label="Sun 15 Nov: Rs 3,100 spent">15</button><button type="button" class="l0" aria-pressed="false" tabindex="-1" aria-label="Mon 16 Nov: nothing spent">16</button><button type="button" class="l2" aria-pressed="false" tabindex="-1" aria-label="Tue 17 Nov: Rs 6,840 spent">17</button><button type="button" class="l1" aria-pressed="false" tabindex="0" aria-label="Wed 18 Nov: Rs 1,100 spent">18</button><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span></div>
+        </figure>
+        <figure class="chart worth" data-x="8 64.8" data-values="248000 256500 262300 271900 286780 311680">
+          <figcaption><h3>Net worth <span class="pro">Pro</span></h3><p aria-live="polite"><b>Rs 311,680</b> in November, up Rs 24,900 since October</p></figcaption>
+          <div class="plot"><svg viewBox="0 0 340 134" aria-hidden="true">
+            <path class="cross" d="M332 6V112"/><polyline class="so" points="8.0,100.2 72.8,89.8 137.6,82.6 202.4,70.9 267.2,52.6 332.0,22.1"/><circle class="dot" cx="332" cy="22.1" r="5.5"/>
+            <text x="8.0" y="130" text-anchor="start">Jun</text><text x="72.8" y="130" text-anchor="middle">Jul</text><text x="137.6" y="130" text-anchor="middle">Aug</text><text x="202.4" y="130" text-anchor="middle">Sep</text><text x="267.2" y="130" text-anchor="middle">Oct</text><text x="332.0" y="130" text-anchor="end">Nov</text>
+          </svg><input type="range" min="1" max="6" value="6" aria-label="Month" aria-valuetext="November: Rs 311,680"></div>
+        </figure>
         </div>
       </div>
-      <div class="close" id="close">
-        <div class="patchwork">
-          <svg class="rays" viewBox="-200 -200 400 400" aria-hidden="true"><circle r="150"/><path d="M0.0 -168.0L0.0 -190.0M43.5 -162.3L49.2 -183.5M84.0 -145.5L95.0 -164.5M118.8 -118.8L134.4 -134.4M145.5 -84.0L164.5 -95.0M162.3 -43.5L183.5 -49.2M168.0 -0.0L190.0 -0.0M162.3 43.5L183.5 49.2M145.5 84.0L164.5 95.0M118.8 118.8L134.4 134.4M84.0 145.5L95.0 164.5M43.5 162.3L49.2 183.5M0.0 168.0L0.0 190.0M-43.5 162.3L-49.2 183.5M-84.0 145.5L-95.0 164.5M-118.8 118.8L-134.4 134.4M-145.5 84.0L-164.5 95.0M-162.3 43.5L-183.5 49.2M-168.0 0.0L-190.0 0.0M-162.3 -43.5L-183.5 -49.2M-145.5 -84.0L-164.5 -95.0M-118.8 -118.8L-134.4 -134.4M-84.0 -145.5L-95.0 -164.5M-43.5 -162.3L-49.2 -183.5"/></svg>
-          <div class="awake"><picture><source srcset="img/pip-dark.svg" media="(prefers-color-scheme: dark)"><img src="img/pip-light.svg" width="192" height="198" alt=""></picture></div>
-          <div class="happy"><picture><source srcset="img/pip-happy-dark.svg" media="(prefers-color-scheme: dark)"><img src="img/pip-happy-light.svg" width="192" height="198" alt=""></picture></div>
-          <svg class="swatch" viewBox="-14 -14 250 254" aria-hidden="true"><path d="M30 0H190Q220 0 220 30V190Q220 220 190 220H30Q0 220 0 190V30Q0 0 30 0Z" fill="rgba(6,16,30,.25)" transform="translate(3 9)"></path><clipPath id="k26"><path d="M30 0H190Q220 0 220 30V190Q220 220 190 220H30Q0 220 0 190V30Q0 0 30 0Z"></path></clipPath><g clip-path="url(#k26)"><rect x="0.0" y="0.0" width="220.0" height="220.0" rx="0" fill="#3F63AE" ></rect><pattern id="k25" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="translate(0 0) rotate(45) scale(1.2)"><rect x="0.0" y="0.0" width="2.0" height="8.0" rx="0" fill="#FFFFFF" opacity=".1"></rect></pattern><rect x="0.0" y="0.0" width="220.0" height="220.0" rx="0" fill="url(#k25)" ></rect></g><path d="M34 11H186Q209 11 209 34V186Q209 209 186 209H34Q11 209 11 186V34Q11 11 34 11Z" fill="none" stroke="#F4B942" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="11 8"></path><g class="place"><path d="M0 0C-26 -10 -34 -40 -22 -64C-15 -78 -4 -90 4 -100C20 -84 32 -62 28 -38C25 -18 14 -5 0 0Z" transform="translate(104 182) rotate(10) scale(1.45)" fill="rgba(255,255,255,.14)" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="8 7.6"/></g><g class="sewn"><g transform="translate(104 182) rotate(10) scale(1.45)"><path d="M0 0C-26 -10 -34 -40 -22 -64C-15 -78 -4 -90 4 -100C20 -84 32 -62 28 -38C25 -18 14 -5 0 0Z" fill="#FFD25E"/><path d="M0 0C6 -30 8 -64 4 -100C20 -84 32 -62 28 -38C25 -18 14 -5 0 0Z" fill="#F2A926"/><path d="M0 4C5 -26 7 -52 4 -80" fill="none" stroke="#FFF3C9" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 0C-26 -10 -34 -40 -22 -64C-15 -78 -4 -90 4 -100C20 -84 32 -62 28 -38C25 -18 14 -5 0 0Z" transform="translate(0 -5.500) scale(.89)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="6 6"/></g><path d="M104 188C140 212 166 158 206 186" fill="none" stroke="#F4B942" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(206 186) rotate(32)"><path d="M-4 0L0 -78L4 0Q0 12 -4 0Z" fill="#8F99B0"/><path d="M0 2V-10" stroke="#fff" stroke-width="2"/></g></g></svg>
+      <div class="points">
+        <div><h3>Against your usual</h3><p>See which category grew, and whether you’ve spent more or less than last month by the same day.</p></div>
+        <div><h3>Every figure opens up</h3><p>Tap one to see the entries behind it.</p></div>
+        <div><h3>Find any entry</h3><p>Search titles, notes and amounts, or filter by category, account and amount.</p></div>
+        <div><h3>A week, a month or a year</h3><p>This month and last are free. Pro opens the rest, with the charts marked Pro.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band lime" id="pockets">
+    <div class="in">
+      <h2>A pocket for everything</h2>
+      <p class="quiet">Each category’s budget is a pocket. You can see the notes sink as you spend, then the coins, until only a receipt is left.</p>
+      <div class="around">
+        <div class="points">
+          <div><h3>By the month or the week</h3><p>One pocket for everything, and one for each category you want to watch.</p></div>
+          <div><h3>Warned while there’s time</h3><p>A mark on each bar shows an even pace, and a chart shows where you’ll end up at this rate.</p></div>
         </div>
-        <button class="button hold" type="button"><span>Hold to close the day</span></button>
-        <p class="say quiet" aria-live="polite">Try it here.</p>
+        <div class="phone"><div class="screen" style="--s:light-dark(#c8f169,#1c3212)"><picture><source srcset="img/pockets-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/pockets-light.webp" width="824" height="1830" alt="Pockets for November: Rs 51,360 left of Rs 150,000, with 6 of 7 pockets still holding" loading="lazy"></picture></div></div>
+        <div class="points">
+          <div><h3>What each one leaves a day</h3><p>What’s left in it, shared over the days still to go.</p></div>
+          <div><h3>Move money, or roll it over</h3><p>Cover one pocket from another, and carry what you didn’t spend into next month.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band gold" id="bills">
+    <div class="in two">
+      <div>
+        <h2>Know what’s due before it’s due</h2>
+        <p class="quiet">Card bills, loan instalments, subscriptions and money coming back to you wait in one list, with the date and the amount.</p>
+        <div class="points pair">
+          <div><h3>Already counted</h3><p>Today’s figure leaves room for the bills still to come this month.</p></div>
+          <div><h3>Repeats by itself</h3><p>Set up the rent or a subscription once. It’s added on its day, until you skip or stop it.</p></div>
+          <div><h3>A reminder you can answer</h3><p>Tap “Pay it”, or “Tomorrow” to be asked again.</p></div>
+          <div><h3>The minimum has a price</h3><p>See what paying only the minimum on a card would cost you in interest.</p></div>
+        </div>
+      </div>
+      <div class="list"><picture><source srcset="img/bills-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/bills-light.webp" width="824" height="864" alt="Coming up: concert tickets on 20 November, the Platinum card bill of Rs 63,240 on 28 November, Rs 10,000 coming back from Nimal, a loan instalment and money put aside for a trip" loading="lazy"></picture></div>
+    </div>
+  </section>
+
+  <section class="band indigo">
+    <div class="in two">
+      <div class="phone"><div class="screen" style="--s:light-dark(#2f3787,#1c2157)"><picture><source srcset="img/card-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/card-light.webp" width="824" height="1830" alt="A credit card: Rs 56,580 available to spend, a bill of Rs 63,240 due in 10 days, and a chain of bills paid on time" loading="lazy"></picture></div></div>
+      <div>
+        <h2>Credit cards that match your bank</h2>
+        <p class="quiet">The big figure is what you can still spend: your limit, less what you owe and the instalments you haven’t been billed for yet.</p>
+        <div class="points pair">
+          <div><h3>The bill</h3><p>What to pay, the minimum and the due date, with a reminder.</p></div>
+          <div><h3>A chain of paid bills</h3><p>Pay in full and on time, and the chain grows by one.</p></div>
+          <div><h3>Plans and past statements</h3><p>Instalments are billed month by month, and every old statement is there to open.</p></div>
+          <div><h3>Last four digits only</h3><p>Pocketleaf never asks for a full card number.</p></div>
+        </div>
       </div>
     </div>
   </section>
@@ -102,52 +194,6 @@
     </div>
   </section>
 
-  <section class="band lime">
-    <div class="in">
-      <h2>A pocket for everything</h2>
-      <p class="quiet">Each category’s budget is a pocket. You can see the notes sink as you spend, then the coins, until only a receipt is left.</p>
-      <div class="around">
-        <div class="points">
-          <div><h3>By the month or the week</h3><p>One pocket for everything, and one for each category you want to watch.</p></div>
-          <div><h3>Ahead of pace, or under it</h3><p>A mark on each bar shows where even spending would put you today.</p></div>
-        </div>
-        <div class="phone"><div class="screen" style="--s:light-dark(#c8f169,#1c3212)"><picture><source srcset="img/pockets-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/pockets-light.webp" width="824" height="1830" alt="Pockets for November: Rs 51,360 left of Rs 150,000, with 6 of 7 pockets still holding" loading="lazy"></picture></div></div>
-        <div class="points">
-          <div><h3>What each one leaves a day</h3><p>What’s left in it, shared over the days still to go.</p></div>
-          <div><h3>Move money, or roll it over</h3><p>Cover one pocket from another, and carry what you didn’t spend into next month.</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band gold">
-    <div class="in">
-      <h2>Every month becomes a patch</h2>
-      <p class="quiet">Close enough days and the month is sewn on as a patch you keep. There are twelve to earn, and they come from what you did, never from luck.</p>
-      <div class="kinds">
-        <div class="kind"><h3>Any month</h3><p>10 days closed</p><ul><li><img src="img/patch-sun.svg" width="148" height="152" alt="" loading="lazy">Sunrise</li><li><img src="img/patch-leaf.svg" width="148" height="152" alt="" loading="lazy">Big leaf</li><li><img src="img/patch-boat.svg" width="148" height="152" alt="" loading="lazy">Sailboat</li><li><img src="img/patch-tent.svg" width="148" height="152" alt="" loading="lazy">Tent</li></ul></div>
-        <div class="kind"><h3>A good month</h3><p>20 days closed, most pockets kept</p><ul><li><img src="img/patch-wave.svg" width="148" height="152" alt="" loading="lazy">Big wave</li><li><img src="img/patch-mount.svg" width="148" height="152" alt="" loading="lazy">Two peaks</li><li><img src="img/patch-fire.svg" width="148" height="152" alt="" loading="lazy">Campfire</li><li><img src="img/patch-compass.svg" width="148" height="152" alt="" loading="lazy">Compass</li></ul></div>
-        <div class="kind"><h3>A rare one</h3><p>26 days closed, and more saved than the month before</p><ul><li><img src="img/patch-moon.svg" width="148" height="152" alt="" loading="lazy">Night sky</li><li><img src="img/patch-fox.svg" width="148" height="152" alt="" loading="lazy">Fox</li><li><img src="img/patch-whale.svg" width="148" height="152" alt="" loading="lazy">Whale</li><li><img src="img/patch-comet.svg" width="148" height="152" alt="" loading="lazy">Comet</li></ul></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band indigo">
-    <div class="in two">
-      <div class="phone"><div class="screen" style="--s:light-dark(#2f3787,#1c2157)"><picture><source srcset="img/card-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/card-light.webp" width="824" height="1830" alt="A credit card: Rs 56,580 available to spend, a bill of Rs 63,240 due in 10 days, and a chain of bills paid on time" loading="lazy"></picture></div></div>
-      <div>
-        <h2>Credit cards that match your bank</h2>
-        <p class="quiet">The big figure is what you can still spend: your limit, less what you owe and the instalments you haven’t been billed for yet.</p>
-        <div class="points pair">
-          <div><h3>The bill</h3><p>What to pay, the minimum and the due date, with a reminder.</p></div>
-          <div><h3>A chain of paid bills</h3><p>Pay in full and on time, and the chain grows by one.</p></div>
-          <div><h3>Plans and past statements</h3><p>Instalments are billed month by month, and every old statement is there to open.</p></div>
-          <div><h3>Last four digits only</h3><p>Pocketleaf never asks for a full card number.</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="band coral">
     <div class="in two wide">
       <div>
@@ -155,17 +201,17 @@
         <p class="quiet">Your bank, savings, cash, cards and loans become one figure, with a column for each month and Pip on top of the best one.</p>
         <div class="points">
           <div><h3>Your month as a story</h3><p>A few panels made from your own entries: what you kept, what grew, and which day was cheapest.</p></div>
-          <div><h3>The figures behind it</h3><p>Overview has spending by category, your biggest spends and where the money came from. Pro adds pace, trends and every earlier month.</p></div>
+          <div><h3>What you own, less what you owe</h3><p>See both sides at a glance, and how the total has moved over six months.</p></div>
         </div>
       </div>
       <div class="both">
         <div class="phone"><div class="screen" style="--s:light-dark(#ff8f70,#3c180e)"><picture><source srcset="img/accounts-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/accounts-light.webp" width="824" height="1830" alt="Accounts: a net worth of Rs 311,680, the highest yet, with Pip waving from the tallest of six columns" loading="lazy"></picture></div></div>
-        <div class="phone"><div class="screen" style="--s:light-dark(#c8f169,#1c3212)"><picture><source srcset="img/overview-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/overview-light.webp" width="824" height="1830" alt="Overview for November: Rs 186,360 kept so far, the month’s story, and this month’s pace" loading="lazy"></picture></div></div>
+        <div class="phone"><div class="screen" style="--s:light-dark(#cdebf0,#0c2b2e)"><picture><source srcset="img/story-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/story-light.webp" width="824" height="1830" alt="November’s story: 5 days cost you nothing, with a circle for each day, the biggest for the costliest" loading="lazy"></picture></div></div>
       </div>
     </div>
   </section>
 
-  <section class="band" aria-label="Goals and loans">
+  <section class="band" aria-label="Goals, loans and widgets">
     <div class="in panels">
       <div class="panel blush">
         <h2>Save it, stitch by stitch</h2>
@@ -176,6 +222,44 @@
         <h2>Loans, both ways</h2>
         <p class="quiet">Money you lent, money you borrowed, and what is still to be paid. Bank loans get the full schedule, with the principal and interest in every instalment.</p>
         <div class="crop"><div class="phone"><div class="screen" style="--s:light-dark(#bfd8ff,#10223f)"><picture><source srcset="img/loan-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/loan-light.webp" width="824" height="1830" alt="A personal loan, half way paid, with its schedule" loading="lazy"></picture></div></div></div>
+      </div>
+      <div class="panel widgets">
+        <div>
+          <h2>On your home screen</h2>
+          <p class="quiet">See what’s left today and add your usual coffee without opening the app. The Pip widget is free; Today, Goal and Quick add come with Pro.</p>
+        </div>
+        <picture><source srcset="img/widgets-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/widgets-light.webp" width="824" height="1010" alt="Four widgets: what is left today, Pip with the month around him, a goal, and quick add with coffee, tuk and market" loading="lazy"></picture>
+      </div>
+    </div>
+  </section>
+
+  <section class="band lime habit">
+    <div class="in">
+      <div class="two">
+      <div>
+        <h2>Ten seconds a day keeps it true</h2>
+        <p class="quiet">A budget only works if you keep it up. In the evening, check that everything is in and hold the button. The day gets its leaf, sewn on beside the rest of your week.</p>
+        <div class="points pair">
+          <div><h3>Green or gold</h3><p>Every day you close gets a leaf. Stay within the day’s share and it’s gold.</p></div>
+          <div><h3>Bad days count too</h3><p>Your run is about closing days, so an expensive one still gets its leaf.</p></div>
+          <div><h3>Room for a missed night</h3><p>You have a week to fill in a day, and you earn rest days as you go.</p></div>
+          <div><h3>Rather keep it plain?</h3><p>Turn Pip and the streaks off. The budget tracker works the same.</p></div>
+        </div>
+      </div>
+      <div class="close" id="close">
+        <div class="patchwork">
+          <svg class="rays" viewBox="-200 -200 400 400" aria-hidden="true"><circle r="150"/><path d="M0.0 -168.0L0.0 -190.0M43.5 -162.3L49.2 -183.5M84.0 -145.5L95.0 -164.5M118.8 -118.8L134.4 -134.4M145.5 -84.0L164.5 -95.0M162.3 -43.5L183.5 -49.2M168.0 -0.0L190.0 -0.0M162.3 43.5L183.5 49.2M145.5 84.0L164.5 95.0M118.8 118.8L134.4 134.4M84.0 145.5L95.0 164.5M43.5 162.3L49.2 183.5M0.0 168.0L0.0 190.0M-43.5 162.3L-49.2 183.5M-84.0 145.5L-95.0 164.5M-118.8 118.8L-134.4 134.4M-145.5 84.0L-164.5 95.0M-162.3 43.5L-183.5 49.2M-168.0 0.0L-190.0 0.0M-162.3 -43.5L-183.5 -49.2M-145.5 -84.0L-164.5 -95.0M-118.8 -118.8L-134.4 -134.4M-84.0 -145.5L-95.0 -164.5M-43.5 -162.3L-49.2 -183.5"/></svg>
+          <div class="awake"><picture><source srcset="img/pip-dark.svg" media="(prefers-color-scheme: dark)"><img src="img/pip-light.svg" width="192" height="198" alt=""></picture></div>
+          <div class="happy"><picture><source srcset="img/pip-happy-dark.svg" media="(prefers-color-scheme: dark)"><img src="img/pip-happy-light.svg" width="192" height="198" alt=""></picture></div>
+          <svg class="swatch" viewBox="-14 -14 250 254" aria-hidden="true"><path d="M30 0H190Q220 0 220 30V190Q220 220 190 220H30Q0 220 0 190V30Q0 0 30 0Z" fill="rgba(6,16,30,.25)" transform="translate(3 9)"></path><clipPath id="k26"><path d="M30 0H190Q220 0 220 30V190Q220 220 190 220H30Q0 220 0 190V30Q0 0 30 0Z"></path></clipPath><g clip-path="url(#k26)"><rect x="0.0" y="0.0" width="220.0" height="220.0" rx="0" fill="#3F63AE" ></rect><pattern id="k25" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="translate(0 0) rotate(45) scale(1.2)"><rect x="0.0" y="0.0" width="2.0" height="8.0" rx="0" fill="#FFFFFF" opacity=".1"></rect></pattern><rect x="0.0" y="0.0" width="220.0" height="220.0" rx="0" fill="url(#k25)" ></rect></g><path d="M34 11H186Q209 11 209 34V186Q209 209 186 209H34Q11 209 11 186V34Q11 11 34 11Z" fill="none" stroke="#F4B942" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="11 8"></path><g class="place"><path d="M0 0C-26 -10 -34 -40 -22 -64C-15 -78 -4 -90 4 -100C20 -84 32 -62 28 -38C25 -18 14 -5 0 0Z" transform="translate(104 182) rotate(10) scale(1.45)" fill="rgba(255,255,255,.14)" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="8 7.6"/></g><g class="sewn"><g transform="translate(104 182) rotate(10) scale(1.45)"><path d="M0 0C-26 -10 -34 -40 -22 -64C-15 -78 -4 -90 4 -100C20 -84 32 -62 28 -38C25 -18 14 -5 0 0Z" fill="#FFD25E"/><path d="M0 0C6 -30 8 -64 4 -100C20 -84 32 -62 28 -38C25 -18 14 -5 0 0Z" fill="#F2A926"/><path d="M0 4C5 -26 7 -52 4 -80" fill="none" stroke="#FFF3C9" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 0C-26 -10 -34 -40 -22 -64C-15 -78 -4 -90 4 -100C20 -84 32 -62 28 -38C25 -18 14 -5 0 0Z" transform="translate(0 -5.500) scale(.89)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="6 6"/></g><path d="M104 188C140 212 166 158 206 186" fill="none" stroke="#F4B942" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(206 186) rotate(32)"><path d="M-4 0L0 -78L4 0Q0 12 -4 0Z" fill="#8F99B0"/><path d="M0 2V-10" stroke="#fff" stroke-width="2"/></g></g></svg>
+        </div>
+        <button class="button hold" type="button"><span>Hold to close the day</span></button>
+        <p class="say quiet" aria-live="polite">Try it here.</p>
+      </div>
+      </div>
+      <div class="jacket">
+        <div><h3>Every month becomes a patch</h3><p>Ten closed days earn one. A better month, or a rare one, earns a kind you can’t get otherwise. They come from what you did, never from luck.</p></div>
+        <ul><li><img src="img/patch-sun.svg" width="148" height="152" alt="" loading="lazy">Sunrise</li><li><img src="img/patch-leaf.svg" width="148" height="152" alt="" loading="lazy">Big leaf</li><li><img src="img/patch-boat.svg" width="148" height="152" alt="" loading="lazy">Sailboat</li><li><img src="img/patch-tent.svg" width="148" height="152" alt="" loading="lazy">Tent</li><li><img src="img/patch-wave.svg" width="148" height="152" alt="" loading="lazy">Big wave</li><li><img src="img/patch-mount.svg" width="148" height="152" alt="" loading="lazy">Two peaks</li><li><img src="img/patch-fire.svg" width="148" height="152" alt="" loading="lazy">Campfire</li><li><img src="img/patch-compass.svg" width="148" height="152" alt="" loading="lazy">Compass</li><li><img src="img/patch-moon.svg" width="148" height="152" alt="" loading="lazy">Night sky</li><li><img src="img/patch-fox.svg" width="148" height="152" alt="" loading="lazy">Fox</li><li><img src="img/patch-whale.svg" width="148" height="152" alt="" loading="lazy">Whale</li><li><img src="img/patch-comet.svg" width="148" height="152" alt="" loading="lazy">Comet</li></ul>
       </div>
     </div>
   </section>
@@ -223,8 +307,8 @@
 
   <section class="band" id="pro">
     <div class="in">
-      <h2>The daily habit is free</h2>
-      <p class="quiet">So are leaves, stamps, patches and your month’s story. Pro lifts the limits for people with more cards, loans and pockets.</p>
+      <h2>Most of it is free</h2>
+      <p class="quiet">What’s left today, bills and reminders, the main charts and your month’s story cost nothing. Pro adds more charts, and lifts the limits for people with more cards, loans and pockets.</p>
       <table>
         <thead><tr><td></td><th scope="col">Free</th><th scope="col">Pro</th></tr></thead>
         <tbody>
@@ -234,7 +318,7 @@
           <tr><th scope="row">Instalment plans</th><td>1</td><td>Unlimited</td></tr>
           <tr><th scope="row">Loans</th><td>2</td><td>Unlimited, and bank EMI loans</td></tr>
           <tr><th scope="row">Goals</th><td>1 at a time</td><td>Unlimited</td></tr>
-          <tr><th scope="row">Overview</th><td>This month and last</td><td>Any week, month or year, with pace and trends</td></tr>
+          <tr><th scope="row">Charts</th><td>Where it went, biggest spends and where it came from, for this month and last</td><td>In and out, day by day, pace, repeating costs, what you owe and net worth, for any week, month or year</td></tr>
           <tr><th scope="row">PDF statements</th><td>Not included</td><td>For a month or a card</td></tr>
           <tr><th scope="row">Widgets</th><td>Pip and the month</td><td>Today, Goal and Quick add too, and the quick-add tile</td></tr>
         </tbody>
@@ -288,6 +372,57 @@
 <script>
 {
   if (matchMedia('(prefers-color-scheme: dark)').matches) document.getElementById('look-dark').checked = true
+
+  // The charts. Each caption says what is picked; the figures are in the buttons' own labels.
+  const $ = (s, el = document) => el.querySelector(s), all = (s, el = document) => [...el.querySelectorAll(s)]
+  {
+    const ring = $('.ring'), arcs = all('circle', ring), rows = all('.donut button'), text = $('p', ring), start = text.innerHTML
+    const pick = i => {
+      const on = rows[i].getAttribute('aria-pressed') !== 'true'
+      rows.forEach((r, k) => r.setAttribute('aria-pressed', on && k === i))
+      arcs.forEach((a, k) => { a.classList.toggle('on', on && k === i); a.classList.toggle('off', on && k !== i) })
+      if (on) { text.children[0].textContent = rows[i].dataset.n; text.children[1].textContent = rows[i].dataset.v } else text.innerHTML = start
+    }
+    rows.forEach((r, i) => r.addEventListener('click', () => pick(i)))
+    arcs.forEach((a, i) => a.addEventListener('click', () => pick(i)))
+  }
+  // Months and days: one Tab stop each, the arrow keys move between them.
+  for (const [box, down] of [[$('.months'), 1], [$('.days .grid:last-child'), 7]]) {
+    const items = all('button', box), caption = $('figcaption p', box.closest('figure'))
+    const pick = b => {
+      for (const x of items) { x.setAttribute('aria-pressed', x === b); x.tabIndex = x === b ? 0 : -1 }
+      caption.textContent = b.getAttribute('aria-label')
+    }
+    items.forEach((b, i) => {
+      b.addEventListener('click', () => pick(b))
+      b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') pick(b) })
+      b.addEventListener('keydown', e => {
+        const to = items[i + ({ ArrowLeft: -1, ArrowRight: 1, ArrowUp: -down, ArrowDown: down }[e.key] || NaN)]
+        if (to) { e.preventDefault(); pick(to); to.focus() }
+      })
+    })
+  }
+  // The lines: follow the mouse, a finger or the arrow keys.
+  for (const chart of all('[data-values]')) {
+    const values = chart.dataset.values.split(' ').map(Number), [x0, step] = chart.dataset.x.split(' ').map(Number)
+    const range = $('input', chart), svg = $('svg', chart), cross = $('.cross', chart), dot = $('.dot', chart), caption = $('figcaption p', chart)
+    const points = $('polyline', chart).points, start = caption.innerHTML, last = values.length
+    const names = ['June', 'July', 'August', 'September', 'October', 'November'], day = last > 6
+    const show = n => {
+      const p = points[n - 1], at = `${day ? `${n} Nov` : names[n - 1]}: Rs ${values[n - 1].toLocaleString('en')}${day ? ' spent' : ''}`
+      range.value = n
+      range.setAttribute('aria-valuetext', at)
+      cross.setAttribute('transform', `translate(${p.x - points[last - 1].x})`)
+      dot.setAttribute('cx', p.x); dot.setAttribute('cy', p.y)
+      if (n === last) caption.innerHTML = start; else caption.textContent = at
+    }
+    range.addEventListener('input', () => show(+range.value))
+    range.addEventListener('pointermove', e => {
+      const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 340
+      show(Math.min(last, Math.max(1, Math.round((x - x0) / step) + 1)))
+    })
+    range.addEventListener('pointerleave', () => show(last))
+  }
 
   // Hold to close the day, as in the app. A key press or a screen reader's click does it at once.
   const box = document.getElementById('close'), button = box.querySelector('button')
