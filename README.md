@@ -3,7 +3,9 @@
 One static page (`index.html`, `style.css`) for GitHub Pages. No build step, and nothing is loaded from other sites.
 
 - **When the app is on Google Play:** change `data-play="soon"` to `data-play="live"` at the top of `index.html`.
-  The "Coming soon" labels become Google Play links.
+  The "Join the test" buttons become Google Play links, and the section about the test goes away.
+- **Joining the test:** the form writes an email to the contact address, from the visitor's own email app, with the subject "Join the
+  Pocketleaf test". Add the address in it to the testers in Play Console, then reply with the test's link: Google doesn't send it.
 - **If the address changes:** replace `https://ghostarcz.github.io/pocketleaf-app/` in `index.html` and `404.html`.
 - **Art** comes from the app's own drawings. In the app's project, Pip and the icon are in `core/designsystem/art/Pip.kt`, the hill
   and the week under Pip in `feature/day/TodayPocket.kt`, and the patches and denim in `design/v2/art.py`. Pip at the top of the
