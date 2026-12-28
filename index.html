@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- data-play: "soon" until the app is on Google Play, then "live" (shows the Google Play links). -->
+<!-- data-play: "soon" until the app is on Google Play (visitors can ask to join the test), then "live" (shows the Google Play links). -->
 <html lang="en" data-play="soon">
 <head>
 <meta charset="utf-8">
@@ -46,10 +46,11 @@
         <h1>Know what’s left for today</h1>
         <p>Pocketleaf is a budget tracker for Android. Open it and see what you can still spend today, where your money has gone, and which bills are on their way.</p>
         <div class="get">
-          <span class="button when-soon">Coming soon to Google Play</span>
+          <a class="button when-soon" href="#test">Join the test</a>
           <a class="button when-live" href="https://play.google.com/store/apps/details?id=com.pocketleaf">Get it on Google Play</a>
           <a class="more" href="#charts">See what it does</a>
         </div>
+        <p class="when-soon soon">Coming soon to Google Play. You can try it before then.</p>
       </div>
       <div class="scene">
         <div class="sun"></div>
@@ -332,6 +333,28 @@
     </div>
   </section>
 
+  <section class="band peach when-soon" id="test">
+    <div class="in two">
+      <div>
+        <h2>Try it before it’s out</h2>
+        <p class="quiet">Pocketleaf is being tested before it opens to everyone on Google Play. Ask for a place, use it for your own money, and say what works and what doesn’t.</p>
+        <ol class="steps">
+          <li><h3>Ask for a place</h3><p class="quiet">Give the email of the Google account you use in Google Play on your phone.</p></li>
+          <li><h3>Wait for the reply</h3><p class="quiet">Testers are added by hand. Once you’re in, you’ll get an email with a link.</p></li>
+          <li><h3>Install it from Google Play</h3><p class="quiet">Open the link on your phone and accept. You’ll need Android 8 or later.</p></li>
+        </ol>
+      </div>
+      <form class="join" action="mailto:sandaruatwork@gmail.com?subject=Join%20the%20Pocketleaf%20test" method="post" enctype="text/plain">
+        <label for="tester">Your Google account’s email</label>
+        <input type="email" id="tester" name="Google Play email" placeholder="you@gmail.com" autocomplete="email" required>
+        <button class="button">Ask to join</button>
+        <p>This opens your email app with the message written. You only have to send it.</p>
+        <p class="sent" role="status"></p>
+        <p>Your address is only used to add you to the test and to write back.</p>
+      </form>
+    </div>
+  </section>
+
   <section class="band top-flush" id="questions">
     <div class="in ask">
       <h2>Questions</h2>
@@ -341,7 +364,7 @@
         <details><summary>Which currencies does it support?</summary><p>The 14 you can pick from at the top of this page, from US dollars to Japanese yen. You choose one currency for the whole app.</p></details>
         <details><summary>Can I bring in entries from another app?</summary><p>Yes, if it can export them as a CSV file. The import is under Backup and export in Settings.</p></details>
         <details><summary>Which phones does it run on?</summary><p>Android 8 and later. There is no iPhone version.</p></details>
-        <details class="when-soon"><summary>When can I get it?</summary><p>It’s being prepared for Google Play. This page will link to it once it’s there.</p></details>
+        <details class="when-soon"><summary>When can I get it?</summary><p>It’s being prepared for Google Play. Until it’s there, you can <a href="#test">ask to join the test</a>.</p></details>
       </div>
     </div>
   </section>
@@ -355,7 +378,7 @@
       <div class="words">
         <h2>See you this evening?</h2>
         <div class="get">
-          <span class="button when-soon">Coming soon to Google Play</span>
+          <a class="button when-soon" href="#test">Join the test</a>
           <a class="button when-live" href="https://play.google.com/store/apps/details?id=com.pocketleaf">Get it on Google Play</a>
         </div>
       </div>
@@ -493,6 +516,15 @@
     const kept = localStorage.getItem('currency')
     if (kept !== 'USD' && Object.hasOwn(currencies, kept)) choose(kept)
   } catch {}
+
+  // Asking to join the test: the page has no server, so the visitor's own email app sends the message.
+  $('.join').addEventListener('submit', e => {
+    e.preventDefault()
+    const form = e.target, to = new URL(form.action).pathname, email = $('input', form).value.trim()
+    const text = `Hi,\n\nPlease add me to the Pocketleaf test.\n\nMy Google Play account: ${email}\n`
+    location.href = `mailto:${to}?subject=${encodeURIComponent('Join the Pocketleaf test')}&body=${encodeURIComponent(text)}`
+    $('.sent', form).textContent = `No email app opened? Write to ${to} and say which Google account you use.`
+  })
 
   // Hold to close the day, as in the app. A key press or a screen reader's click does it at once.
   const box = document.getElementById('close'), button = box.querySelector('button')
